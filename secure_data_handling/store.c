@@ -81,9 +81,9 @@ int store_delete(store_t *st, const char *id, session_t **out)
 
 			if (out)
 				*out = cur->sess;
-
 			else
-				free(cur);
+				session_destroy(cur->sess);
+			free(cur);
 			return 1;
 		}
 		prev = cur;
